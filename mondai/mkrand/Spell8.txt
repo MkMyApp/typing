@@ -1,0 +1,1 @@
+mkrand.html?F2=on&str=ABCDEFGHIJKLMNOPQRSTUVWXYZ&len=8&w=20ch&lines=100&t=Spell&s=Enter⏎&m=英数&ime=auto&rnd=10&img=en.png
