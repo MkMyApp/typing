@@ -354,6 +354,31 @@ async function saveText() {
   }
 }
 
+// --- funcInput の改行を削除してクリップボードにコピー ---
+async function copyFuncName() {
+  const funcInput = document.getElementById('funcInput');
+  if (!funcInput) return;
+
+  const textWithoutNewlines = funcInput.value.replace(/\r?\n|\r/g, '');
+
+  try {
+    if (navigator.clipboard && window.isSecureContext) {
+      await navigator.clipboard.writeText(textWithoutNewlines);
+    } else {
+      const tempTextarea = document.createElement('textarea');
+      tempTextarea.value = textWithoutNewlines;
+      tempTextarea.style.position = 'fixed';
+      tempTextarea.style.opacity = '0';
+      document.body.appendChild(tempTextarea);
+      tempTextarea.select();
+      document.execCommand('copy');
+      document.body.removeChild(tempTextarea);
+    }
+  } catch (err) {
+    console.error('クリップボードへのコピーに失敗しました:', err);
+  }
+}
+
 // --- 画像保存関数 ---
 async function savePng() {
   const canvas = document.getElementById("keyboardCanvas");
