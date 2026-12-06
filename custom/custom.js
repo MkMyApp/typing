@@ -195,6 +195,20 @@ function catText() {
   textArea.value = replacedText;
 }
 
+function delText() {
+  const textArea = document.getElementById('monData');
+  if (!textArea) return;
+
+  const text = textArea.value;
+  if (!text) return;
+
+  const separator = getSelectedSeparator();
+  const escapedSep = separator.replace(/([.*+?^${}()|[\]\\])/g, '\\$1');
+  const regex = new RegExp(escapedSep + '.*', 'g');
+
+  textArea.value = text.replace(regex, '');
+}
+
 function toUpperText() {
   const textArea = document.getElementById('monData');
   textArea.value = textArea.value.toUpperCase();
