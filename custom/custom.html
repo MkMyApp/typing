@@ -80,10 +80,11 @@
 <!------textarea編集モジュール------------------------>
   <div id="editMod" class="contena">
     <div class="btnbox">
+    </div>
+    <div class="btnbox">
       <button class="btn" onclick="repText()">分割</button>
       <button class="btn" onclick="catText()">結合</button>
       <button class="btn" onclick="delText()">後削除</button>
-      <button class="btn" onclick="formatText()">トリム</button>
     </div>
     <div class="radiobox">
       <label class="radio-label small">
@@ -107,10 +108,10 @@
     </div>
 
     <div class="btnbox">
-      <button class="btn" onclick="dedupeLines()">重複</button>
-      <button class="btn" onclick="sortByLength()">長順</button>
-      <button class="btn" onclick="loadText()">読込</button>
-      <button class="btn" onclick="saveText()">保存</button>
+			<input type="text" id="lineCount" class="btn-input" readonly>
+      <button class="btn" onclick="countMonDataLines()">行数</button>
+      <button class="btn" onclick="dedupeLines();countMonDataLines()">重複</button>
+      <button class="btn" onclick="removeEmptyLines();countMonDataLines()">空行</button>
     </div>
 
     <div class="btnbox">
@@ -123,10 +124,16 @@
     <div class="btnbox">
        <button class="btn" onclick="toUpperText()">A-Z</button>
       <button class="btn" onclick="toLowerText()">a-z</button>
-			<button class="btn" onclick="zenkaku()"
+  		<button class="btn" onclick="zenkaku()"
 				oncontextmenu="zenSpc(); return false;">全角</button>
 			<button class="btn" onclick="hankaku()"
 				oncontextmenu="hanSpc(); return false;">半角</button>
+    </div>
+    <div class="btnbox">
+      <button class="btn" onclick="sortByLength()">長順</button>
+      <button class="btn" onclick="formatText()">トリム</button>
+      <button class="btn" onclick="loadText()">読込</button>
+      <button class="btn" onclick="saveText()">保存</button>
     </div>
   </div>
 

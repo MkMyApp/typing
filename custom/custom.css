@@ -127,6 +127,19 @@
   resize: both;
 }
 
+#custom input.btn-input {
+  font-family: monospace;
+  font-size: 24px;
+  width: 120px;
+  height: 42px;
+  margin-left: 6px;
+  margin-right: 0px;
+  margin-bottom: 0px;
+  box-sizing: border-box;
+  text-align: right;
+  vertical-align: middle;
+}
+
 .ruler {
   width: max-content;
   box-sizing: border-box;

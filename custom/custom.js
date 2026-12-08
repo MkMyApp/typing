@@ -276,6 +276,21 @@ function dedupeLines() {
   textarea.value = result.join('\n');
 }
 
+function removeEmptyLines() {
+  const textarea = document.getElementById("monData");
+  if (!textarea) return;
+
+  const normalized = textarea.value
+    .replace(/\r\n/g, "\n")
+    .replace(/\r/g, "\n");
+
+  const result = normalized
+    .split("\n")
+    .filter(line => line.replace(/[\s\u3000\u200B-\u200D\uFEFF]/g, "") !== "");
+
+  textarea.value = result.join("\n");
+}
+
 function sortByLength() {
   const el = document.getElementById('monData');
   const lines = el.value.split('\n').filter(line => line.trim() !== '');
@@ -303,11 +318,27 @@ function setFont() {
   }
 }
 
+function getValidLineCount(textareaId = "monData") {
+  const text = document.getElementById(textareaId)?.value || "";
+  return text
+    .replace(/\r\n/g, "\n")
+    .split("\n")
+    .filter(line => line.trim() !== "")
+    .length;
+}
+
 function countLines() {
-  const monData = document.getElementById("monData").value;
-  const lines = monData.split('\n');
-  const validLines = lines.filter(line => line.trim() !== "");
-  document.getElementById("RANDOM").value = validLines.length;
+  const randomInput = document.getElementById("RANDOM");
+  if (randomInput) {
+    randomInput.value = getValidLineCount("monData");
+  }
+}
+
+function countMonDataLines() {
+  const countInput = document.getElementById("lineCount");
+  if (countInput) {
+    countInput.value = getValidLineCount("monData");
+  }
 }
 
 function getByteLength(str) {
