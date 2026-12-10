@@ -116,3 +116,39 @@ img {
 	margin-left:90px;
 }
 
+.dropdown-group {
+	position: relative;
+}
+
+.dropdown-menu {
+	display: none;
+	position: absolute;
+	top: 100%;
+	left: 0;
+	width: 330px; /* ボタン(90px) + 入力欄(240px) に合わせる */
+	margin: 2px 0 0 0;
+	padding: 4px 0;
+	list-style: none;
+	background-color: #fff;
+	border: 1px solid #ccc;
+	border-radius: 4px;
+	box-shadow: 0 4px 10px rgba(0, 0, 0, 0.12);
+	box-sizing: border-box;
+	z-index: 20;
+}
+
+.dropdown-menu.is-open {
+	display: block;
+}
+
+.dropdown-menu li {
+	padding: 6px 12px;
+	font-size: 14px;
+	color: #333;
+	cursor: pointer;
+}
+
+.dropdown-menu li:hover {
+	background-color: #eef4fc;
+	color: #357abd;
+}

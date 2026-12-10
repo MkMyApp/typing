@@ -454,7 +454,55 @@ function loadSavedOrQueryParams() {
 	});
 }
 
+// 全プルダウンを閉じる補助関数
+function closeAllDropdowns(exceptDropdown = null) {
+	document.querySelectorAll('.dropdown-menu.is-open').forEach(menu => {
+		if (menu !== exceptDropdown) {
+			menu.classList.remove('is-open');
+		}
+	});
+}
+
 // ページ読み込み完了時に実行
 window.addEventListener('DOMContentLoaded', () => {
 	loadSavedOrQueryParams();
+
+	const dropdownGroups = document.querySelectorAll('.dropdown-group');
+
+	dropdownGroups.forEach(group => {
+		const btn = group.querySelector('.custom-btn');
+		const input = group.querySelector('.custom-input');
+		const dropdown = group.querySelector('.dropdown-menu');
+
+		if (!btn || !input || !dropdown) return;
+
+		btn.addEventListener('click', (e) => {
+			e.stopPropagation();
+			const willOpen = !dropdown.classList.contains('is-open');
+			closeAllDropdowns(willOpen ? dropdown : null);
+			dropdown.classList.toggle('is-open', willOpen);
+		});
+
+		dropdown.addEventListener('click', (e) => {
+			const item = e.target.closest('li[data-value]');
+			if (!item) return;
+
+			input.value = item.dataset.value;
+			dropdown.classList.remove('is-open');
+			input.focus();
+		});
+	});
+
+	// 枠外クリックまたは Esc キーで全プルダウンを閉じる
+	document.addEventListener('click', (e) => {
+		if (!e.target.closest('.dropdown-group')) {
+			closeAllDropdowns();
+		}
+	});
+
+	document.addEventListener('keydown', (e) => {
+		if (e.key === 'Escape') {
+			closeAllDropdowns();
+		}
+	});
 });

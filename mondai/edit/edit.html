@@ -64,22 +64,41 @@
 	</div>
 
 	<div class="item">
-		<div class="setval-group">
+		<div class="setval-group dropdown-group">
 			スタートメッセージ<br>
-			<button class="custom-btn">s</button>
+			<button type="button" class="custom-btn">s</button>
 			<input class="custom-input" value="Enter⏎">
+			<ul class="dropdown-menu" role="listbox">
+				<li role="option" data-value="Enter⏎">Enter⏎</li>
+				<li role="option" data-value="Shift+Enter⏎">Shift+Enter⏎</li>
+				<li role="option" data-value="Ctrl+Enter⏎">Ctrl+Enter⏎</li>
+				<li role="option" data-value="ALT+Enter⏎">ALT+Enter⏎</li>
+			</ul>
 		</div>
 
-		<div class="setval-group">
+		<div class="setval-group dropdown-group">
 			確認メッセージ<br>
-			<button class="custom-btn">m</button>
+			<button type="button" class="custom-btn">m</button>
 			<input class="custom-input" value="英数 かな">
+			<ul class="dropdown-menu" role="listbox">
+				<li role="option" data-value="文字種">文字種</li>
+				<li role="option" data-value="文字種 確認">文字種 確認</li>
+				<li role="option" data-value="ひらがな">ひらがな</li>
+				<li role="option" data-value="ひらがな 確認">ひらがな 確認</li>
+				<li role="option" data-value="英数">英数</li>
+				<li role="option" data-value="英数 確認">英数 確認</li>
+			</ul>
 		</div>
 
-		<div class="setval-group">
-			off:Enter on:Shift+Enter<br>
-			<button class="custom-btn">ime</button>
+	<div class="setval-group dropdown-group">
+			次に進む<br>
+			<button type="button" class="custom-btn">ime</button>
 			<input class="custom-input" value="on">
+			<ul class="dropdown-menu" role="listbox">
+				<li role="option" data-value="on">on</li>
+				<li role="option" data-value="off">off</li>
+				<li role="option" data-value="auto">auto</li>
+			</ul>
 		</div>
 
 		<div class="setval-group">
