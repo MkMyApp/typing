@@ -53,6 +53,16 @@
   border: 1px solid #eee;
 }
 
+.setBox {
+  font-size: 24px;
+  text-align: left;
+  margin: 0px;
+  padding: 5px;
+  width: fit-content;
+  min-width: 450px;
+  border: none;
+}
+
 .mod-checks {
   display: inline-block;
   text-align: left; 
@@ -235,4 +245,44 @@
 .DL a:hover {
   color: red;
   text-decoration: underline;
+}
+
+/* 選択ボックス（左側の input 直下に表示） */
+.select-row {
+  position: relative;
+  display: block;
+}
+
+.custom-select-menu {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 94px; /* 「開 始：」ラベル幅に合わせて左側の input 直下に配置 */
+  width: 306px; /* #custom input の幅(300px) + padding/border 分に合わせる */
+  margin: 0 0 0 0;
+  padding: 4px 0;
+  list-style: none;
+  background-color: #ffffff;
+  border: 1px solid #c0c0c0;
+  border-radius: 4px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.14);
+  box-sizing: border-box;
+  z-index: 30;
+}
+
+.custom-select-menu.is-open {
+  display: block;
+}
+
+.custom-select-menu li {
+  padding: 6px 12px;
+  font-family: sans-serif;
+  font-size: 18px;
+  color: #333333;
+  cursor: pointer;
+}
+
+.custom-select-menu li:hover {
+  background-color: #eef4fc;
+  color: #1a56db;
 }

@@ -574,3 +574,76 @@ window.addEventListener('DOMContentLoaded', () => {
     });
   }
 });
+
+// --- 選択ドロップダウン初期化 ---
+function closeAllCustomSelectMenus(exceptMenu = null) {
+  document.querySelectorAll('.custom-select-menu.is-open').forEach((menu) => {
+    if (menu !== exceptMenu) {
+      menu.classList.remove('is-open');
+    }
+  });
+}
+
+function setupCustomSelectMenus() {
+  const rows = document.querySelectorAll('.select-row');
+
+  rows.forEach((row) => {
+    const input = row.querySelector('input[data-options]');
+    const btn = row.querySelector('.select-toggle-btn');
+    if (!input || !btn) return;
+
+    let options = [];
+    try {
+      options = JSON.parse(input.dataset.options || '[]');
+    } catch (e) {
+      console.error('選択候補の解析に失敗しました:', e);
+      return;
+    }
+
+    const menu = document.createElement('ul');
+    menu.className = 'custom-select-menu';
+    menu.setAttribute('role', 'listbox');
+
+    options.forEach((optText) => {
+      const li = document.createElement('li');
+      li.setAttribute('role', 'option');
+      li.dataset.value = optText;
+      li.textContent = optText;
+      menu.appendChild(li);
+    });
+
+    row.appendChild(menu);
+
+    btn.addEventListener('click', (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      const willOpen = !menu.classList.contains('is-open');
+      closeAllCustomSelectMenus(willOpen ? menu : null);
+      menu.classList.toggle('is-open', willOpen);
+    });
+
+    menu.addEventListener('click', (e) => {
+      const item = e.target.closest('li[data-value]');
+      if (!item) return;
+      input.value = item.dataset.value;
+      menu.classList.remove('is-open');
+      input.focus();
+    });
+  });
+
+  document.addEventListener('click', (e) => {
+    if (!e.target.closest('.select-row')) {
+      closeAllCustomSelectMenus();
+    }
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      closeAllCustomSelectMenus();
+    }
+  });
+}
+
+window.addEventListener('DOMContentLoaded', () => {
+  setupCustomSelectMenus();
+});

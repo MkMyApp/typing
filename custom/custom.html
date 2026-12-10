@@ -49,23 +49,35 @@
 	  題　名：<input id="TITLE_MSG">
 	  <button class="sBtn" onclick="testPlay()">テスト</button><br>
 
-	  開　始：<input id="START_MSG">
-		<button class="sBtn" onclick="resetSettings()">初期化</button><br>
+	  <div class="select-row">
+	   開　始：<input id="START_MSG" data-options='["Enter⏎","Shift+Enter⏎","Ctrl+Enter⏎","ALT+Enter⏎"]'>
+	   <button type="button" class="sBtn select-toggle-btn">&lt; 選択</button>
+	  </div>
 
-	  文字種：<input id="INPUT_MSG">
-	  <button class="sBtn" onclick="loadFromLocalStorage()">読込</button><br>
+	  <div class="select-row">
+	    文字種：<input id="INPUT_MSG" data-options='["英数 かな 確認","文字種","文字種 確認","ひらがな","ひらがな 確認","英数","英数 確認"]'>
+	    <button type="button" class="sBtn select-toggle-btn">&lt; 選択</button>
+	  </div>
 
-    シフト：<input id="IME">
-	  <button class="sBtn" onclick="saveToLocalStorage()">書込</button><br>
+	  <div class="select-row">
+	    シフト：<input id="IME" data-options='["ON","OFF","AUTO"]'>
+	    <button type="button" class="sBtn select-toggle-btn">&lt; 選択</button>
+	  </div>
 
 	  問題数：<input id="RANDOM">
 		<button class="sBtn" onclick="countLines()">行数</button><br>
 
 	  文字幅：<input id="WIDTH">
 	  <button class="sBtn" onclick="setMaxLength()">最長＋５</button><br>
-	</div>
-	<div>
-	  <span>問題：</span>
+	</div>	<div class="setBox">
+	  <span>設　定：</span>
+		<button class="sBtn" onclick="resetSettings()">初期化</button>
+	  <button class="sBtn" onclick="loadFromLocalStorage()">読込</button>
+	  <button class="sBtn" onclick="saveToLocalStorage()">書込</button>
+  </div>
+
+	<div class="setBox">
+	  <span>問　題：</span>
 	  <button class="sBtn" onclick="clrText()">クリア</button>
 	  <button class="sBtn" onclick="setFont()">サイズ</button>
 		<button class="sBtn" onclick="toggleTextareaHeight('monData')">縦高</button>
