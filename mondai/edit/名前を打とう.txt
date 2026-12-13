@@ -1,0 +1,1 @@
+#t=名前を打とう&w=20ch&txt=じぶんのなまえ&s=Shift Enter⏎&m=ひらがな&ime=on&rnd=0
