@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="style.css">
+<title>高校英単語ヨミガナつき</title>
+</head>
+<body>
+<div id="title"></div>
+<div id="result"></div>
+<div id="target" class="line"></div>
+<textarea id="editor" class="line" spellcheck="false"></textarea>
+<script>
+const TITLE_MSG = "高校英単語ヨミガナつき";
+const START_MSG = "Enter⏎";
+const INPUT_MSG = "英数 ひらがな";
+const IME = "ON";
+const RANDOM = "10";
+const WIDTH = "54ch";
+</script>
+<!-------10--------20--------30--------40-->
+<textarea id="txtdata" hidden>
+achieve アチーヴ 達成する
+acquire アクワイア 習得する、手に入れる
+adapt アダプト 適応する、合わせる
+admit アドミット 認める
+affect アフェクト 影響を与える
+afford アフォード -する余裕がある
+announce アナウンス 発表する
+appreciate アプリシエイト 感謝する、高く評価する
+approach アプローチ 近づく、取り組む
+argue アーギュー 主張する、議論する
+arrange アレンジ 手配する、並べる
+assume アスーム 思い込む、仮定する
+avoid アヴォイド 避ける
+behave ビヘイヴ 振る舞う
+belong ビロング 所属する
+claim クレイム 主張する
+compare コンペア 比較する
+complain コンプレイン 不平を言う
+concentrate コンセントレイト 集中する
+confirm コンファーム 確認する
+consider コンシダー よく考える、みなす
+contain コンテイン 含む
+contribute コントリビュート 貢献する、原因となる
+convince コンヴィンス 納得させる
+create クリエイト 創造する、作り出す
+deal ディール 対処する、扱う
+decline ディクライン 減少する、断る
+define ディファイン 定義する
+demand ディマンド 要求する
+demonstrate デモンストレイト 実証する、実演する
+deny ディナイ 否定する
+depend ディペンド 頼る、 -次第である
+describe ディスクライブ 説明する、描写する
+deserve ディザーヴ -に値する
+determine ディターミン 決定する、決心する
+develop ディヴェロップ 発達する、開発する
+disappoint ディサポイント 失望させる
+distinguish ディスティングウィッシュ 区別する
+encourage エンカレッジ 励ます、促す
+ensure エンシュア 確実にする
+establish エスタブリッシュ 設立する、確立する
+examine イグザミン 調査する、診察する
+exist イグジスト 存在する
+expect エクスペクト 予期する、期待する
+explain エクスプレイン 説明する
+express エクスプレス 表現する
+focus フォーカス 集中する
+identify アイデンティファイ 特定する、見分ける
+ignore イグノア 無視する
+improve インプルーヴ 改善する、向上する
+include インクルード 含む
+increase インクリース 増加する
+indicate インディケイト 示す、指し示す
+influence インフルエンス 影響を与える
+insist インシスト 強く主張する
+involve インヴォルヴ 巻き込む、含む
+maintain メインテイン 維持する
+manage マネージ なんとか -する、管理する
+mention メンション 言及する、ちょっと話す
+observe オブザーヴ 観察する、気づく
+obtain オブテイン 得る、獲得する
+occur オカー 起こる、心に浮かぶ
+offer オファー 提供する、申し出る
+persuade パースウェイド 説得する
+predict プリディクト 予測する
+prefer プリファー -の方を好む
+prepare プリペア 準備する
+prevent プリヴェント 防ぐ、妨げる
+produce プロデュース 生産する
+protect プロテクト 保護する
+prove プルーヴ 証明する
+provide プロヴァイド 提供する
+realize リアライズ 気づく、実現する
+recognize レコグナイズ 認識する、見覚えがある
+recommend レコメンド 勧める
+reduce リデュース 減らす
+reflect リフレクト 反映する、反射する
+refuse リフューズ 断る
+regard リガード みなす
+remain リメイン -のままである、残る
+remind リマインド 思い出させる
+remove リムーヴ 取り除く
+replace リプレイス 取って代わる、交換する
+represent リプレゼント 表す、代表する
+require リクワイア 必要とする、要求する
+respond リスポンド 返答する、反応する
+result リザルト 結果として -になる
+reveal リヴィール 明らかにする
+seek シーク 探し求める
+seem シーム -のように思われる
+share シェア 共有する、分け合う
+suggest サジェスト 提案する、示唆する
+supply サプライ 供給する
+support サポート 支持する、支える
+survive サヴァイヴ 生き残る
+tend テンド -する傾向がある
+treat トリート 扱う、治療する
+ability アビリティ 能力
+access アクセス 利用する権利、接近
+advantage アドヴァンテージ 利点、有利
+amount アマウント 量、額
+attitude アティテュード 態度、考え方
+audience オーディエンス 聴衆、観客
+benefit ベネフィット 利益、恩恵
+cause コーズ 原因、大義
+challenge チャレンジ 課題、挑戦
+character キャラクター 性格、登場人物
+circumstance サーカムスタンス 状況、事情
+citizen シティズン 市民
+community コミュニティ 地域社会、共同体
+concept コンセプト 概念
+condition コンディション 状態、条件
+confidence コンフィデンス 自信、信頼
+consequence コンシクエンス 結果
+culture カルチャー 文化
+decade ディケイド 10年間
+degree ディグリー 程度、学位
+detail ディテイル 詳細
+device ディヴァイス 装置、機器
+economy エコノミー 経済
+education エデュケイション 教育
+effect エフェクト 効果、影響
+effort エフォート 努力
+emotion エモーション 感情
+environment エンヴァイロンメント 環境
+evidence エヴィデンス 証拠
+experience エクスペリエンス 経験
+expert エキスパート 専門家
+factor ファクター 要因
+feature フィーチャー 特徴
+generation ジェネレイション 世代
+government ガヴァメント 政府
+habit ハビット 習慣
+impact インパクト 影響、衝撃
+industry インダストリー 産業、工業
+information インフォメイション 情報
+instance インスタンス 例、場合
+issue イシュー 問題、論点
+knowledge ナレッジ 知識
+lack ラック 不足、欠如
+language ラングエッジ 言語
+limit リミット 限界、制限
+material マテリアル 材料、資料
+method メソッド 方法
+mind マインド 心、精神
+nature ネイチャー 自然、性質
+opportunity オポチュニティ 機会
+period ピリオド 期間、時代
+population ポピュレイション 人口
+purpose パーパス 目的
+quality クオリティ 質
+quantity クウォンティティ 量
+reason リーズン 理由、理性
+relationship リレイションシップ 関係
+research リサーチ 研究、調査
+resource リソース 資源
+response リスポンス 反応、返答
+responsibility リスポンシビリティ 責任
+role ロール 役割
+sense センス 感覚、意味
+situation シチュエイション 状況
+skill スキル 技術、技能
+society ソサイエティ 社会
+source ソース 源、情報源
+species スピーシーズ 生物の 種
+structure ストラクチャー 構造
+subject サブジェクト 話題、科目
+surface サーフェス 表面
+system システム 仕組み、体系
+technology テクノロジー 科学技術
+theory セオリー 理論
+tradition トラディション 伝統
+value ヴァリュー 価値
+view ヴュー 見解、眺め
+accurate アキュレイト 正確な
+actual アクチュアル 実際の
+appropriate アプロプリエイト 適切な
+available アヴェイラブル 利用できる、手に入る
+aware アウェア 気づいている
+basic ベイシック 基本的な
+brief ブリーフ 簡潔な、短い
+certain サートゥン 確かな、ある -
+common コモン 共通の、一般的な
+complex コンプレックス 複雑な
+constant コンスタント 絶え間ない、一定の
+crucial クルーシャル 極めて重要な
+current カレント 現在の
+due デュー -が原因で、予定された
+efficient エフィシェント 効率的な
+entire エンタイア 全体の
+essential エッセンシャル 不可欠な
+familiar ファミリア よく知られた、慣れ親しんだ
+frequent フリークウェント 頻繁な
+general ジェネラル 一般的な
+global グローバル 地球規模の、世界的な
+individual インディヴィジュアル 個人の、個々の
+likely ライクリー -しそうな
+local ローカル 地元の、地域の
+major メイジャー 主要な、大きい
+mental メンタル 精神の
+modern モダン 現代の
+native ネイティヴ 母国の、生まれつきの
+necessary ネセサリー 必要な
+negative ネガティヴ 否定的な、マイナスの
+normal ノーマル 普通の、正常な
+obvious オブヴィアス 明らかな
+particular パティキュラー 特定の、特別な
+physical フィジカル 身体の、物理的な
+positive ポジティヴ 前向きな、肯定的な
+possible ポッシブル 可能な
+potential ポテンシャル 潜在的な、可能性を秘めた
+previous プリーヴィアス 以前の
+private プライヴェイト 私的な、個人の
+proper プロパー 適切な、正しい
+public パブリック 公共の、一般の
+rare レア 珍しい、まれな
+recent リーセント 最近の
+regular レギュラー 規則的な、通常の
+related リレイテッド 関係がある
+relative レラティヴ 相対的な、比較上の
+responsible リスポンシブル 責任がある
+serious シリアス 深刻な、真剣な
+significant シグニフィカント 重要な、かなりの
+similar シミラー 似ている
+specific スペシフィック 具体的な、特定の
+typical ティピカル 典型的な
+unique ユニーク 独自の、唯一の
+various ヴェアリアス さまざまな
+willing ウィリング 進んで -する
+</textarea>
+<!-------10--------20--------30--------40-->
+<script src="typing.js"></script>
+</body>
+</html>
