@@ -463,6 +463,14 @@ function closeAllDropdowns(exceptDropdown = null) {
 	});
 }
 
+function initData() {
+	const titleInput = document.getElementById('title');
+	const txtdataInput = document.getElementById('txtdata');
+
+	if (titleInput) titleInput.value = '';
+	if (txtdataInput) txtdataInput.value = '';
+}
+
 // ページ読み込み完了時に実行
 window.addEventListener('DOMContentLoaded', () => {
 	loadSavedOrQueryParams();

@@ -12,13 +12,19 @@
 <div class="container">
 	<div class="item">
 		<div class="form-group">
-			ローカルストレイジ<br>
+			アプリ<br>
 			<button class="custom-btn" onclick="onlyURL()">URL</button>
 			<input id="url" class="custom-input" value="index.html">
+		</div>
+		<div class="form-group">
+			ローカルストレイジ<br>
 			<div id="btn-group0">
 				<button class="action-btn" onclick="saveToLocalStorage();onlyURL()">OPEN</button>
-				<button class="action-btn" onclick="openClear()">DEL</button>
 				<button class="action-btn" onclick="loadFromLocalStorage()">LOAD</button>
+				<button class="action-btn" onclick="saveToLocalStorage()">SAVE</button>
+				<br>
+				<button class="action-btn" onclick="openClear()">DEL</button>
+				<button class="action-btn" onclick="initData()">CLEAR</button>
 			</div>
 		</div>
 		<div class="form-group">
