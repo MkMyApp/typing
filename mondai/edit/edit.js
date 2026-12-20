@@ -1,7 +1,6 @@
 function joinQuery(prefix = '?') {
 	const queryInput = document.getElementById('query');
-	const groups = document.querySelectorAll('.setval-group'); 
-	let baseUrl = document.getElementById('url').value;
+	const groups = document.querySelectorAll('.setval-group');
 	const params = [];
 
 	groups.forEach(group => {
@@ -10,18 +9,18 @@ function joinQuery(prefix = '?') {
 		if (!btn || !input) return;
 
 		const key = btn.textContent.trim();
-		let val = input.value;
+		const val = input.value;
 
 		if (val !== '') {
-			// 改行コードのみを %0A に置換
-			const formattedVal = val.replace(/\r?\n/g, '%0A');
-			params.push(key + '=' + formattedVal);
+			const normalizedVal = val.replace(/\r\n/g, '\n');
+			params.push(
+				encodeURIComponent(key) + '=' + encodeURIComponent(normalizedVal)
+			);
 		}
 	});
 
 	let fullQuery = "";
 	if (params.length > 0) {
-		// 引数で受け取った prefix ('?' または '#') を先頭に使用する
 		fullQuery = prefix + params.join('&');
 	}
 
@@ -47,13 +46,12 @@ function parseQuery() {
 		if (!pair) return;
 		const equalIndex = pair.indexOf('=');
 		if (equalIndex !== -1) {
-			const key = pair.substring(0, equalIndex);
-			const val = pair.substring(equalIndex + 1);
-			
-			// %0A（および %0a）を改行コード \n に置換して保持
-			queryMap[key] = val.replace(/%0a/gi, '\n');
+			const key = safeDecode(pair.substring(0, equalIndex));
+			const val = safeDecode(pair.substring(equalIndex + 1));
+
+			queryMap[key] = val.replace(/\r\n/g, '\n');
 		} else {
-			queryMap[pair] = '';
+			queryMap[safeDecode(pair)] = '';
 		}
 	});
 
@@ -100,7 +98,7 @@ function loadQuery() {
 function clearQuery() {
 	const queryInput = document.getElementById('query');
 	if (queryInput) {
-			queryInput.value = "";
+		queryInput.value = "";
 	}
 }
 
@@ -112,7 +110,6 @@ function safeDecode(str) {
 		try {
 			return decodeURI(str);
 		} catch (err) {
-			// 例外時は unescape でデコード（非常用）
 			return unescape(str);
 		}
 	}
@@ -124,32 +121,35 @@ function decodeQuery() {
 	if (!queryInput || !queryInput.value.trim()) return;
 
 	let queryString = queryInput.value.trim();
+	let prefix = '';
 
-	// '?' が含まれている場合、'?' より前のドメインやパスを削除する
-	const questionMarkIndex = queryString.indexOf('?');
-	if (questionMarkIndex !== -1) {
-		queryString = queryString.substring(questionMarkIndex);
+	// フルURLの場合は先頭から最初の '?' または '#' までを削除
+	if (/^https?:\/\//i.test(queryString)) {
+		const match = queryString.match(/[?#]/);
+		if (match) {
+			prefix = match[0];
+			queryString = queryString.substring(match.index + 1);
+		}
+	} else if (queryString.startsWith('?') || queryString.startsWith('#')) {
+		prefix = queryString[0];
+		queryString = queryString.substring(1);
 	}
 
-	// '&' で各パラメータに分割
 	const parts = queryString.split('&');
 
 	const decodedParts = parts.map(part => {
 		const equalIndex = part.indexOf('=');
 		if (equalIndex === -1) {
-			// '=' が含まれない部分（例: 先頭の '?t' など）
 			return safeDecode(part);
 		}
 
 		const key = part.substring(0, equalIndex);
 		const val = part.substring(equalIndex + 1);
 
-		// 値（val）部分のみを安全にデコードして結合
 		return key + '=' + safeDecode(val);
 	});
 
-	// デコード済みの文字列を結合して query に書き戻す
-	queryInput.value = decodedParts.join('&');
+	queryInput.value = prefix + decodedParts.join('&');
 }
 
 // query の内容を ファイル選択ダイアログを表示して保存する関数
@@ -157,18 +157,15 @@ async function saveQuery() {
 	const queryInput = document.getElementById('query');
 	if (!queryInput) return;
 
-	// id="title" から値を取得（空の場合は 'query' をデフォルトにする）
 	const titleInput = document.getElementById('title');
 	let defaultName = (titleInput && titleInput.value.trim()) ? titleInput.value.trim() : 'query';
 
-	// 末尾に .txt が付いていなければ追加
 	if (!defaultName.endsWith('.txt')) {
 		defaultName += '.txt';
 	}
 
 	const content = queryInput.value;
 
-	// FileSystem Access API (showSaveFilePicker) が使える場合
 	if ('showSaveFilePicker' in window) {
 		try {
 			const handle = await window.showSaveFilePicker({
@@ -189,7 +186,6 @@ async function saveQuery() {
 			}
 		}
 	} else {
-		// 未対応環境用のフォールバック（プロンプト表示）
 		let fileName = prompt('保存するファイル名を入力してください:', defaultName);
 		if (fileName === null) return;
 
@@ -213,83 +209,72 @@ async function saveQuery() {
 }
 
 async function copyText() {
-  const textarea = document.getElementById('query');
-  
-  try {
-    await navigator.clipboard.writeText(textarea.value);
-    //alert('copy');
-  } catch (err) {
-    alert('コピーに失敗しました');
-  }
+	const textarea = document.getElementById('query');
+
+	try {
+		await navigator.clipboard.writeText(textarea.value);
+	} catch (err) {
+		alert('コピーに失敗しました');
+	}
 }
 
 function openDL() {
-    // dl.html を新しいタブで開く
-    window.open('dl.html', '_blank');
+	window.open('dl.html', '_blank');
 }
 
 function openClear() {
-    // clear.html を新しいタブで開く
-    window.open('clear.html', '_blank');
+	window.open('clear.html', '_blank');
 }
 
-function onlyURL(){
-    const urlInput = document.getElementById('url');
-    const finalUrl = urlInput.value;
-    window.open(finalUrl, '_blank');
+function onlyURL() {
+	const urlInput = document.getElementById('url');
+	const finalUrl = urlInput.value;
+	window.open(finalUrl, '_blank');
 }
 
-function openURL(){
-    const urlInput = document.getElementById('url');
-    const queryInput = document.getElementById('query');
-    const encodedQuery = encodeURI(queryInput.value);
-    const finalUrl = urlInput.value + encodedQuery;
-    window.open(finalUrl, '_blank');
+function openURL() {
+	const urlInput = document.getElementById('url');
+	const queryInput = document.getElementById('query');
+	const finalUrl = urlInput.value + queryInput.value;
+	window.open(finalUrl, '_blank');
 }
 
 // 行数をカウントして問題数(input)に設定する関数
 function countLines() {
-  const txtdata = document.getElementById("txtdata").value;
-  
-  // 改行で分割して配列にする
-  const lines = txtdata.split('\n');
-  
-  // 空白を除いた純粋な問題行だけを数える場合（おすすめ）
-  const validLines = lines.filter(line => line.trim() !== "");
-
-  // 問題数のinputに件数を反映
-  document.getElementById("RANDOM").value = validLines.length;
+	const txtdata = document.getElementById("txtdata").value;
+	const lines = txtdata.split('\n');
+	const validLines = lines.filter(line => line.trim() !== "");
+	document.getElementById("RANDOM").value = validLines.length;
 }
 
 // 文字列の半角換算での長さを返す関数（全角=2, 半角=1）
 function getByteLength(str) {
-  let length = 0;
-  for (let i = 0; i < str.length; i++) {
-    if (str.charCodeAt(i) >= 0x0020 && str.charCodeAt(i) <= 0x007e) {
-      length += 1; // 半角
-    } else {
-      length += 2; // 全角
-    }
-  }
-  return length;
+	let length = 0;
+	for (let i = 0; i < str.length; i++) {
+		if (str.charCodeAt(i) >= 0x0020 && str.charCodeAt(i) <= 0x007e) {
+			length += 1;
+		} else {
+			length += 2;
+		}
+	}
+	return length;
 }
 
 // 最長行の文字数を判定して、(最長値 + 5) + "ch" をinputに代入する関数
 function setMaxLength() {
-  const txtdata = document.getElementById("txtdata").value;
-  const lines = txtdata.split('\n');
-  
-  let maxLen = 0;
-  
-  lines.forEach(line => {
-    const currentLen = getByteLength(line);
-    if (currentLen > maxLen) {
-      maxLen = currentLen;
-    }
-  });
+	const txtdata = document.getElementById("txtdata").value;
+	const lines = txtdata.split('\n');
 
-  const resultWidth = (maxLen + 5) + "ch";
-  document.getElementById("WIDTH").value = resultWidth;
+	let maxLen = 0;
+	lines.forEach(line => {
+		const currentLen = getByteLength(line);
+		if (currentLen > maxLen) {
+			maxLen = currentLen;
+		}
+	});
+
+	const resultWidth = (maxLen + 5) + "ch";
+	document.getElementById("WIDTH").value = resultWidth;
 }
 
 /**
@@ -318,13 +303,12 @@ function saveToLocalStorage() {
 		}
 	});
 
-	const storageKey = "TypingConfig"
+	const storageKey = "TypingConfig";
 
 	try {
 		localStorage.setItem(storageKey, JSON.stringify(configData));
 	} catch (e) {
 		alert("保存に失敗しました。");
-		return;
 	}
 }
 
@@ -345,11 +329,7 @@ function getIndexParam(key) {
 
 	const val = urlParams.get(key);
 	if (val !== null) {
-		try {
-			return decodeURIComponent(val);
-		} catch (e) {
-			return val;
-		}
+		return decodeValue(val);
 	}
 	return null;
 }
@@ -363,15 +343,19 @@ function getIndexParam(key) {
  */
 function decodeValue(rawVal) {
 	if (typeof rawVal !== 'string') return rawVal;
-	try {
-		let decoded = decodeURIComponent(rawVal);
-		if (decoded.includes('%0A') || decoded.includes('%0a')) {
-			decoded = decoded.replace(/%0a/gi, '\n');
+	let decoded = rawVal;
+
+	for (let i = 0; i < 2; i++) {
+		try {
+			const next = decodeURIComponent(decoded);
+			if (next === decoded) break;
+			decoded = next;
+		} catch (e) {
+			break;
 		}
-		return decoded;
-	} catch (e) {
-		return rawVal.replace(/%250A/gi, '\n').replace(/%0A/gi, '\n');
 	}
+
+	return decoded.replace(/%250A/gi, '\n').replace(/%0A/gi, '\n').replace(/\r\n/g, '\n');
 }
 
 /**
@@ -501,7 +485,6 @@ window.addEventListener('DOMContentLoaded', () => {
 		});
 	});
 
-	// 枠外クリックまたは Esc キーで全プルダウンを閉じる
 	document.addEventListener('click', (e) => {
 		if (!e.target.closest('.dropdown-group')) {
 			closeAllDropdowns();
