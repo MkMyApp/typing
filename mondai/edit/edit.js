@@ -2,6 +2,7 @@ function joinQuery(prefix = '?') {
 	const queryInput = document.getElementById('query');
 	const groups = document.querySelectorAll('.setval-group');
 	const params = [];
+	const tailParams = [];
 
 	groups.forEach(group => {
 		const btn = group.querySelector('.custom-btn');
@@ -13,15 +14,21 @@ function joinQuery(prefix = '?') {
 
 		if (val !== '') {
 			const normalizedVal = val.replace(/\r\n/g, '\n');
-			params.push(
-				encodeURIComponent(key) + '=' + encodeURIComponent(normalizedVal)
-			);
+			const param = encodeURIComponent(key) + '=' + encodeURIComponent(normalizedVal);
+
+			if (key === 'txt') {
+				tailParams.push(param);
+			} else {
+				params.push(param);
+			}
 		}
 	});
 
+	const orderedParams = params.concat(tailParams);
+
 	let fullQuery = "";
-	if (params.length > 0) {
-		fullQuery = prefix + params.join('&');
+	if (orderedParams.length > 0) {
+		fullQuery = prefix + orderedParams.join('&');
 	}
 
 	if (queryInput) {
@@ -35,8 +42,11 @@ function parseQuery() {
 
 	let queryString = queryInput.value.trim();
 
-	if (queryString.startsWith('?') || queryString.startsWith('#') || queryString.startsWith('&')) {
-		queryString = queryString.substring(1);
+	if (/^https?:\/\//i.test(queryString)) {
+		const match = queryString.match(/[?#]/);
+		queryString = match ? queryString.slice(match.index + 1) : '';
+	} else {
+		queryString = queryString.replace(/^[?#&]+/, '');
 	}
 
 	const paramPairs = queryString.split('&');
