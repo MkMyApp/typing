@@ -457,12 +457,19 @@ function closeAllDropdowns(exceptDropdown = null) {
 	});
 }
 
-function initData() {
-	const titleInput = document.getElementById('title');
-	const txtdataInput = document.getElementById('txtdata');
+function clrTITLE() {
+	document.getElementById('title').value = '';
+	document.getElementById('title').focus();
+}
 
-	if (titleInput) titleInput.value = '';
-	if (txtdataInput) txtdataInput.value = '';
+function initData() {
+	document.getElementById('title').value = '';
+	document.getElementById('WIDTH').value = '';
+	document.getElementById('txtdata').value = '';
+	document.getElementById('startMsg').value = '';
+	document.getElementById('modeMsg').value = '';
+	document.getElementById('imeMode').value = '';
+	document.getElementById('RANDOM').value = '';
 }
 
 // ページ読み込み完了時に実行
