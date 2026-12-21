@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="style.css">
+<title>英語構文150</title>
+</head>
+<body>
+<div id="title"></div>
+<div id="result"></div>
+<div id="target" class="line"></div>
+<textarea id="editor" class="line" spellcheck="false"></textarea>
+<script>
+const TITLE_MSG = "英語構文150";
+const START_MSG = "Shift+Enter⏎";
+const INPUT_MSG = "英数 ひらがな";
+const IME = "ON";
+const RANDOM = "10";
+const WIDTH = "55ch";
+</script>
+<!-------10--------20--------30--------40-->
+<textarea id="txtdata" hidden>
+too - to/あまりに　なので　できない
+so - that/とても　なので　だ
+such - that/とても　なので　だ
+enough to/するのに十分な
+not only - but also/だけでなく　も
+either - or/か　のどちらか
+neither - nor/も　もどちらも　ない
+both - and/と　の両方
+as - as/と同じくらい
+not as - as/ほど　ではない
+as - as possible/できるだけ
+as soon as/するとすぐに
+as long as/する限り
+as far as/の及ぶ限り
+no sooner - than/するとすぐに
+hardly - when/するとすぐに
+scarcely - before/するとすぐに
+not until - that/して初めて
+It is - for - to/が　するのは　だ
+It is - of - to/とは　が　するとは
+It is - that/なのは　だ
+It takes - to/するのに　かかる
+It is no use - ing/しても無駄だ
+It is no good - ing/しても役に立たない
+It is worth - ing/する価値がある
+cannot help - ing/せずにはいられない
+cannot but/せざるを得ない
+feel like - ing/したい気がする
+look forward to - ing/を楽しみに待つ
+be used to - ing/に慣れている
+used to/かつて　したものだ
+object to - ing/に反対する
+be proud of/を誇りに思う
+be fond of/が好きだ
+be afraid of/を恐れている
+be sure of/を確信している
+be full of/でいっぱいだ
+be aware of/に気づいている
+be tired of/に飽きている
+be tired from/で疲れている
+be interested in/に興味がある
+be good at/が得意だ
+be poor at/が苦手だ
+be surprised at/に驚く
+be amazed at/にびっくりする
+be pleased with/に満足している
+be satisfied with/に満足している
+be filled with/で満たされている
+be covered with/で覆われている
+be known to/に知られている
+be known for/で有名だ
+be known as/として知られている
+be famous for/で有名だ
+be popular with/に人気がある
+be different from/と異なっている
+be similar to/と似ている
+be equal to/と等しい
+be able to/することができる
+be likely to/しそうだ
+be willing to/喜んで　する
+be ready to/する準備ができている
+be eager to/したがっている
+be supposed to/することになっている
+be going to/するつもりだ
+had better/した方がよい
+would rather - than/するよりむしろ　したい
+would like to/したい
+may as well/する方がましだ
+may well/するのももっともだ
+might as well - as/するくらいなら　した方がましだ
+need not/する必要はない
+must have - pp/したに違いない
+cannot have - pp/したはずがない
+should have - pp/すべきだったのに
+ought to have - pp/すべきだったのに
+need not have - pp/する必要はなかったのに
+may have - pp/したかもしれない
+If it were not for/がなければ
+If it had not been for/がなかったら
+But for/がなければ
+Without/がなければ
+I wish - were/ならいいのに
+I wish - had - pp/だったらよかったのに
+as if - were/まるで　であるかのように
+as if - had - pp/まるで　であったかのように
+It is time/もう　する時間だ
+In spite of/にもかかわらず
+Despite/にもかかわらず
+Because of/のために
+Due to/のために
+Owing to/のために
+Thanks to/のおかげで
+According to/によると
+In addition to/に加えて
+Instead of/の代わりに
+In front of/の前に
+In case of/の場合には
+In favor of/に賛成して
+By means of/によって
+For the sake of/のために
+On behalf of/を代表して
+With regard to/に関して
+In terms of/の観点から
+Regardless of/にかかわらず
+In order to/するために
+So as to/するために
+In order that - may/するために
+So that - may/するために
+Lest - should/しないように
+For fear that - should/しないように
+Provided that/という条件で
+Supposing that/もし　ならば
+Unless/もし　でなければ
+Even if/たとえ　だとしても
+Even though/であるけれども
+Now that/今や　なので
+Seeing that/ということを考えると
+Considering that/を考慮すると
+The - er the - er/すればするほどますます
+more and more/ますます多くの
+less and less/ますます少ない
+better and better/ますます良い
+not so much - as/というよりむしろ
+more - than/というよりむしろ
+no more than/ほんの　にすぎない
+not more than/せいぜい
+no less than/も　ほども
+not less than/少なくとも
+prefer - to/より　を好む
+prevent - from - ing/が　するのを妨げる
+keep - from - ing/が　するのを妨げる
+stop - from - ing/が　するのを妨げる
+rob - of/から　を奪う
+deprive - of/から　を奪う
+remind - of/に　を思い出させる
+inform - of/に　を知らせる
+accuse - of/を　のことで非難する
+convince - of/に　を確信させる
+provide - with/に　を供給する
+supply - with/に　を供給する
+furnish - with/に　を備え付ける
+thank - for/に　のことで感謝する
+blame - for/を　のことで責める
+regard - as/を　とみなす
+look upon - as/を　とみなす
+think of - as/を　とみなす
+distinguish - from/と　を区別する
+tell - from/と　を見分ける
+compare - with/と　を比較する
+depend on/に依存する
+</textarea>
+<!-------10--------20--------30--------40-->
+<script src="typing.js"></script>
+</body>
+</html>
