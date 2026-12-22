@@ -462,6 +462,10 @@ function clrTITLE() {
 	document.getElementById('title').focus();
 }
 
+function focusURL() {
+	document.getElementById('url').focus();
+}
+
 function initData() {
 	document.getElementById('title').value = '';
 	document.getElementById('WIDTH').value = '';
