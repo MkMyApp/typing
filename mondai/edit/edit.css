@@ -13,20 +13,20 @@ body {
 }
 
 .container {
-  display: flex;
-  gap: 10px;
-  margin-bottom: 12px;
+	display: flex;
+	gap: 10px;
+	margin-bottom: 12px;
 }
 
 .item {
-  background-color: #f0f0f0;
-  padding: 20px;
-  min-width: 300px;
-  flex-shrink: 0; 
+	background-color: #f0f0f0;
+	padding: 20px;
+	min-width: 300px;
+	flex-shrink: 0;
 }
 
 img {
-	width:192px;
+	width: 192px;
 }
 
 .form-group {
@@ -35,6 +35,46 @@ img {
 
 .setval-group {
 	margin-bottom: 12px;
+}
+
+/* 横並び用（radio-group と JOIN を並べる） */
+.join-row {
+	display: flex;
+	align-items: center;
+	margin-top: 12px;
+}
+
+/* JOINボタンの上余白だけ打ち消して高さ中央に揃える */
+.join-row .action-btn {
+	margin-top: 0;
+}
+
+/* ラジオボタンを囲む枠（下のボタン幅90px + 右余白16pxに合わせる） */
+.radio-group {
+	box-sizing: border-box;
+	width: 90px;
+	height: 32px;
+	margin-right: 20px; /* ボタン同士の隙間(margin-right:16px + 空白分約4px)に合わせる */
+	display: flex;
+	align-items: center;
+	justify-content: space-evenly;
+	background-color: #fff;
+	border: 1px solid #ccc;
+	border-radius: 4px;
+}
+
+.radio {
+	display: flex;
+	align-items: center;
+	gap: 2px;
+	font-size: 16px;
+	font-weight: bold;
+	cursor: pointer;
+}
+
+.radio input[type="radio"] {
+	margin: 0;
+	cursor: pointer;
 }
 
 .action-btn {
@@ -52,8 +92,8 @@ img {
 	text-align: center;
 	transition: background-color 0.2s;
 	vertical-align: top; /* 上揃え */
-	margin-top:12px;
-	margin-right:16px;
+	margin-top: 12px;
+	margin-right: 16px;
 }
 
 .custom-btn {
@@ -109,11 +149,11 @@ img {
 }
 
 #btn-group0 {
-	margin-left:0px;
+	margin-left: 0px;
 }
 
 #btn-group {
-	margin-left:90px;
+	margin-left: 90px;
 }
 
 .dropdown-group {

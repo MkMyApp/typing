@@ -1,4 +1,4 @@
-function joinQuery(prefix = '?') {
+function joinQuery() {
 	const queryInput = document.getElementById('query');
 	const groups = document.querySelectorAll('.setval-group');
 	const params = [];
@@ -25,11 +25,7 @@ function joinQuery(prefix = '?') {
 	});
 
 	const orderedParams = params.concat(tailParams);
-
-	let fullQuery = "";
-	if (orderedParams.length > 0) {
-		fullQuery = prefix + orderedParams.join('&');
-	}
+	const fullQuery = orderedParams.join('&');
 
 	if (queryInput) {
 		queryInput.value = fullQuery;
@@ -245,7 +241,21 @@ function onlyURL() {
 function openURL() {
 	const urlInput = document.getElementById('url');
 	const queryInput = document.getElementById('query');
-	const finalUrl = urlInput.value + queryInput.value;
+	const baseUrl = urlInput ? urlInput.value.trim() : '';
+	const rawQuery = queryInput ? queryInput.value.trim() : '';
+
+	if (!rawQuery) {
+		window.open(baseUrl, '_blank');
+		return;
+	}
+
+	const selectedChoice = document.querySelector('input[name="choice"]:checked');
+	const prefix = selectedChoice ? selectedChoice.value : '?';
+
+	// すでに ? または # で始まっている場合は二重に付けない
+	const formattedQuery = /^[?#]/.test(rawQuery) ? rawQuery : prefix + rawQuery;
+	const finalUrl = baseUrl + formattedQuery;
+
 	window.open(finalUrl, '_blank');
 }
 

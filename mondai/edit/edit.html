@@ -32,14 +32,18 @@
 			</div>
 		</div>
 		<div class="form-group">
-			クエリ<br>
+			クエリ・ハッシュ<br>
 			<button class="custom-btn" onclick="openURL()">OPEN</button>
 			<textarea id="query" class="custom-input custom-textarea"></textarea>
 			<br>
-			<div id="btn-group">
-				<button class="action-btn" onclick="joinQuery('?')">?JOIN</button>
-				<button class="action-btn" onclick="joinQuery('#')">#JOIN</button>
-				<br>
+<div id="btn-group">
+				<div class="join-row">
+					<div class="radio-group">
+						<label class="radio"><input type="radio" name="choice" value="?" checked>?</label>
+						<label class="radio"><input type="radio" name="choice" value="#">#</label>
+					</div>
+					<button class="action-btn" onclick="joinQuery()">JOIN</button>
+				</div>
 				<button class="action-btn" onclick="clearQuery()">CLEAR</button>
 				<button class="action-btn" onclick="copyText()">COPY</button>
 				<br>
@@ -60,6 +64,12 @@
 		</div>
 
 		<div class="setval-group">
+			ランダム出題数　0=順番<br>
+			<button class="custom-btn" onclick="countLines()">rnd</button>
+			<input id="RANDOM" class="custom-input" value="0">
+		</div>
+
+		<div class="setval-group">
 			問題表示幅<br>
 			<button class="custom-btn" onclick="setMaxLength()">w</button>
 			<input id="WIDTH" class="custom-input" value="20ch">
@@ -75,7 +85,18 @@
 
 	<div class="item">
 		<div class="setval-group dropdown-group">
-			スタートメッセージ<br>
+			次に進む<br>
+			<button type="button" class="custom-btn">ime</button>
+			<input id="imeMode" class="custom-input" value="on">
+			<ul class="dropdown-menu" role="listbox">
+				<li role="option" data-value="on">on</li>
+				<li role="option" data-value="off">off</li>
+				<li role="option" data-value="auto">auto</li>
+			</ul>
+		</div>
+
+		<div class="setval-group dropdown-group">
+			スタート・次へ<br>
 			<button type="button" class="custom-btn">s</button>
 			<input id="startMsg" class="custom-input" value="Enter⏎">
 			<ul class="dropdown-menu" role="listbox">
@@ -89,7 +110,7 @@
 		</div>
 
 		<div class="setval-group dropdown-group">
-			確認メッセージ<br>
+			文字種確認<br>
 			<button type="button" class="custom-btn">m</button>
 			<input id="modeMsg" class="custom-input" value="英数 かな">
 			<ul class="dropdown-menu" role="listbox">
@@ -100,23 +121,6 @@
 				<li role="option" data-value="英数">英数</li>
 				<li role="option" data-value="英数 確認">英数 確認</li>
 			</ul>
-		</div>
-
-	<div class="setval-group dropdown-group">
-			次に進む<br>
-			<button type="button" class="custom-btn">ime</button>
-			<input id="imeMode" class="custom-input" value="on">
-			<ul class="dropdown-menu" role="listbox">
-				<li role="option" data-value="on">on</li>
-				<li role="option" data-value="off">off</li>
-				<li role="option" data-value="auto">auto</li>
-			</ul>
-		</div>
-
-		<div class="setval-group">
-			出題数 0:順番<br>
-			<button class="custom-btn" onclick="countLines()">rnd</button>
-			<input id="RANDOM" class="custom-input" value="0">
 		</div>
 	</div>
 </div>
