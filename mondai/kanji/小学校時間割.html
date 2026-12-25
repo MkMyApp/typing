@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="style.css">
+<title>小学校時間割</title>
+</head>
+<body>
+<div id="title"></div>
+<div id="result"></div>
+<div id="target" class="line"></div>
+<textarea id="editor" class="line" spellcheck="false"></textarea>
+<script>
+const TITLE_MSG = "小学校時間割";
+const START_MSG = "Shift+Enter⏎";
+const INPUT_MSG = "ひらがな";
+const IME = "ON";
+const RANDOM = "5";
+const WIDTH = "10ch";
+</script>
+<!-------10--------20--------30--------40-->
+<textarea id="txtdata" hidden>
+国語
+社会
+算数
+理科
+生活
+音楽
+図工
+家庭
+体育
+英語
+道徳
+総合
+特活
+</textarea>
+<!-------10--------20--------30--------40-->
+<script src="typing.js"></script>
+</body>
+</html>
