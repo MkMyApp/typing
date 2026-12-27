@@ -121,6 +121,21 @@ function safeDecode(str) {
 	}
 }
 
+// URLを query にコピーして処理する関数
+function URLcopyQuery() {
+	const urlInput = document.getElementById('url');
+	const queryInput = document.getElementById('query');
+
+	if (!urlInput || !queryInput) return;
+
+	const urlValue = urlInput.value.trim();
+	if (!urlValue) return;
+
+	queryInput.value = urlValue;
+	decodeQuery();
+	parseQuery();
+}
+
 // queryに入力されているエンコード済み文字列をデコードして、queryに書き戻す関数
 function decodeQuery() {
 	const queryInput = document.getElementById('query');
@@ -415,81 +430,69 @@ function applyConfigToForm(getConfigValue) {
 }
 
 /**
- * 【ボタン用】ローカルストレージから設定を読み込んでフォームに反映する関数
+ * ローカルストレージから設定を読み込む共通関数（起動時は silent = true でアラートなし）
  */
-function loadFromLocalStorage() {
+function readSavedConfig(silent = false) {
 	const storageKey = "TypingConfig";
-	let savedConfig = {};
 
 	try {
 		const savedStr = localStorage.getItem(storageKey);
 		if (savedStr) {
-			savedConfig = JSON.parse(savedStr);
-		} else {
+			return JSON.parse(savedStr);
+		}
+		if (!silent) {
 			alert("保存されたデータが見つかりません。");
-			return;
 		}
 	} catch (e) {
 		console.error("設定データの読み込みに失敗しました", e);
-		return;
 	}
+	return null;
+}
+
+/**
+ * 【ボタン用】ローカルストレージから設定を読み込んでフォームに反映する関数
+ */
+function loadFromLocalStorage() {
+	const savedConfig = readSavedConfig(false);
+	if (!savedConfig) return;
 
 	applyConfigToForm(def => savedConfig[def.storeKey]);
 }
 
 /**
- * 【起動時用】URLクエリ ＞ ローカルストレージ の優先順位で値をフォームに反映する関数
+ * 【起動時用】URLに ? / # がなければ localStorage、あれば URL クエリ優先（未指定分は localStorage 補完）
  */
 function loadSavedOrQueryParams() {
-	const storageKey = "TypingConfig";
-	let savedConfig = {};
-
-	try {
-		const savedStr = localStorage.getItem(storageKey);
-		if (savedStr) {
-			savedConfig = JSON.parse(savedStr);
-		}
-	} catch (e) {
-		console.error("設定データの読み込みに失敗しました", e);
-	}
+	const savedConfig = readSavedConfig(true) || {};
 
 	applyConfigToForm(def => {
 		return getIndexParam(def.key) ?? savedConfig[def.storeKey];
 	});
 }
 
-// 全プルダウンを閉じる補助関数
-function closeAllDropdowns(exceptDropdown = null) {
-	document.querySelectorAll('.dropdown-menu.is-open').forEach(menu => {
-		if (menu !== exceptDropdown) {
-			menu.classList.remove('is-open');
+// URL に有効な ? または # があるか判定
+function hasUrlQueryOrHash() {
+	return Boolean(
+		(window.location.search && window.location.search.length > 1) ||
+		(window.location.hash && window.location.hash.length > 1)
+	);
+}
+
+// 起動時の復元処理
+function initFormFromUrlOrStorage() {
+	if (!hasUrlQueryOrHash()) {
+		const savedConfig = readSavedConfig(true);
+		if (savedConfig) {
+			applyConfigToForm(def => savedConfig[def.storeKey]);
 		}
-	});
-}
+		return;
+	}
 
-function clrTITLE() {
-	document.getElementById('title').value = '';
-	document.getElementById('title').focus();
-}
-
-function focusURL() {
-	document.getElementById('url').focus();
-}
-
-function initData() {
-	document.getElementById('title').value = '';
-	document.getElementById('WIDTH').value = '';
-	document.getElementById('txtdata').value = '';
-	document.getElementById('startMsg').value = '';
-	document.getElementById('modeMsg').value = '';
-	document.getElementById('imeMode').value = '';
-	document.getElementById('RANDOM').value = '';
-}
-
-// ページ読み込み完了時に実行
-window.addEventListener('DOMContentLoaded', () => {
 	loadSavedOrQueryParams();
+}
 
+// ドロップダウン初期化
+function initDropdowns() {
 	const dropdownGroups = document.querySelectorAll('.dropdown-group');
 
 	dropdownGroups.forEach(group => {
@@ -527,4 +530,44 @@ window.addEventListener('DOMContentLoaded', () => {
 			closeAllDropdowns();
 		}
 	});
+}
+
+// 全プルダウンを閉じる補助関数
+function closeAllDropdowns(exceptDropdown = null) {
+	document.querySelectorAll('.dropdown-menu.is-open').forEach(menu => {
+		if (menu !== exceptDropdown) {
+			menu.classList.remove('is-open');
+		}
+	});
+}
+
+function clrTITLE() {
+	document.getElementById('title').value = '';
+	document.getElementById('title').focus();
+}
+
+function focusURL() {
+	document.getElementById('url').focus();
+}
+
+function initData() {
+	document.getElementById('title').value = '';
+	document.getElementById('WIDTH').value = '';
+	document.getElementById('txtdata').value = '';
+	document.getElementById('startMsg').value = '';
+	document.getElementById('modeMsg').value = '';
+	document.getElementById('imeMode').value = '';
+	document.getElementById('RANDOM').value = '';
+}
+
+// ページ読み込み完了時に実行
+window.addEventListener('DOMContentLoaded', () => {
+	initFormFromUrlOrStorage();
+
+	const urlCopyBtn = document.getElementById('urlCopyBtn');
+	if (urlCopyBtn) {
+		urlCopyBtn.addEventListener('click', URLcopyQuery);
+	}
+
+	initDropdowns();
 });
