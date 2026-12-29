@@ -98,32 +98,53 @@
       <button class="btn" onclick="delText()">後削除</button>
 			<button class="btn" onclick="copyText()">コピー</button>
     </div>
-    <div class="radiobox">
-      <label class="radio-label small">
-        <input type="radio" name="sepchr" value=" " checked>Spc
-      </label>
-      <label class="radio-label small">
-        <input type="radio" name="sepchr" value="\t" >Tab
-      </label>
-      <label class="radio-label">
-        <input type="radio" name="sepchr" value="," >,
-      </label>
-      <label class="radio-label">
-        <input type="radio" name="sepchr" value=":" >:
-      </label>
-      <label class="radio-label small">
-        <input type="radio" name="sepchr" value="|" >|
-      </label>
-      <label class="radio-label small">
-        <input type="radio" name="sepchr" value="\"> \
-      </label>
+		<div class="btnbox radio-action-row">
+	    <div class="radiobox">
+	      <label class="radio-label small">
+	        <input type="radio" name="sepchr" value=" " checked>Spc
+	      </label>
+	      <label class="radio-label small">
+	        <input type="radio" name="sepchr" value="\t">Tab
+	      </label>
+	      <label class="radio-label">
+	        <input type="radio" name="sepchr" value=",">,
+	      </label>
+	      <label class="radio-label">
+	        <input type="radio" name="sepchr" value=":">:
+	      </label>
+	      <label class="radio-label small">
+	        <input type="radio" name="sepchr" value="|">|
+	      </label>
+	      <label class="radio-label small">
+	        <input type="radio" name="sepchr" value="\">\
+	      </label>
+	    </div>
+      <div class="radio-actions">
+        <button class="btn" onclick="loadText()">読込</button>
+        <button class="btn" onclick="saveText()">保存</button>
+      </div>
     </div>
 
+    <div class="btnbox">
+      <button class="btn" onclick="sortByLength()">長順</button>
+      <button class="btn" onclick="sortByCode()">ソート</button>
+      <button class="btn" onclick="trimText()">トリム</button>
+    </div>
+    
     <div class="btnbox">
 			<input type="text" id="lineCount" class="btn-input" readonly>
       <button class="btn" onclick="countMonDataLines()">行数</button>
       <button class="btn" onclick="dedupeLines();countMonDataLines()">重複</button>
       <button class="btn" onclick="removeEmptyLines();countMonDataLines()">空行</button>
+    </div>
+
+    <div class="btnbox">
+       <button class="btn" onclick="toUpperText()">大文字</button>
+      <button class="btn" onclick="toLowerText()">小文字</button>
+  		<button class="btn" onclick="zenkaku()"
+				oncontextmenu="zenSpc(); return false;">全角</button>
+			<button class="btn" onclick="hankaku()"
+				oncontextmenu="hanSpc(); return false;">半角</button>
     </div>
 
     <div class="btnbox">
@@ -133,20 +154,6 @@
       <button class="sBtn" onclick="convert()">変換</button>
     </div>
 
-    <div class="btnbox">
-       <button class="btn" onclick="toUpperText()">A-Z</button>
-      <button class="btn" onclick="toLowerText()">a-z</button>
-  		<button class="btn" onclick="zenkaku()"
-				oncontextmenu="zenSpc(); return false;">全角</button>
-			<button class="btn" onclick="hankaku()"
-				oncontextmenu="hanSpc(); return false;">半角</button>
-    </div>
-    <div class="btnbox">
-      <button class="btn" onclick="sortByLength()">長順</button>
-      <button class="btn" onclick="formatText()">トリム</button>
-      <button class="btn" onclick="loadText()">読込</button>
-      <button class="btn" onclick="saveText()">保存</button>
-    </div>
   </div>
 
 	<!------テスト　html保存モジュール------------------------>

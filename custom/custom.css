@@ -286,3 +286,30 @@
   background-color: #eef4fc;
   color: #1a56db;
 }
+
+.btnbox.radio-action-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.btnbox.radio-action-row .radiobox {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: nowrap;
+  width: 240px;
+  margin-left: 10px;
+  margin-top: 0;
+  box-sizing: border-box;
+}
+
+.btnbox.radio-action-row .radio-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 34px;
+}
+
+.btnbox.radio-action-row .btn {
+  margin-right: 0;
+}

@@ -298,7 +298,21 @@ function sortByLength() {
   el.value = lines.join('\n');
 }
 
-function formatText() {
+function sortByCode() {
+  const el = document.getElementById('monData');
+  if (!el) return;
+
+  const lines = el.value
+    .replace(/\r\n/g, '\n')
+    .split('\n')
+    .filter(line => line.trim() !== '');
+
+  lines.sort((a, b) => (a < b ? -1 : a > b ? 1 : 0));
+
+  el.value = lines.join('\n');
+}
+
+function trimText() {
   const el = document.getElementById('monData');
   let text = el.value;
   text = text.replace(/^[ \t\u3000]+/gm, "");
@@ -545,7 +559,7 @@ window.addEventListener('DOMContentLoaded', () => {
   }
 
   // 空白等の整形
-  formatText();
+  trimText();
 
   if (monDataArea && monDataArea.value.trim() !== "") {
     updateSettings();
