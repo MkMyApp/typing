@@ -224,27 +224,36 @@
 }
 
 .DL {
-  font-size: 16px;
-  margin-right: 20px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width:140px;
+  height:42px;
+  padding: 8px 14px;
+  margin-right: 16px;
+  margin-bottom: 20px;
+  font-family: monospace;
+  font-size: 20px;
+  color: #111111;
+  background-color: #efefef;
+  border: 1px solid #767676;
+  border-radius: 3px;
   text-decoration: none;
+  cursor: pointer;
+  box-sizing: border-box;
 }
 
-.DL a {
-  color: blue;
-  text-decoration: none;
+.DL:visited {
+  color: #111111;
 }
 
-.DL a:link {
-  color: blue;
+.DL:hover {
+  background-color: #e5e5e5;
+  border-color: #4f4f4f;
 }
 
-.DL a:visited {
-  color: purple;
-}
-
-.DL a:hover {
-  color: red;
-  text-decoration: underline;
+.DL:active {
+  background-color: #dcdcdc;
 }
 
 /* 選択ボックス（左側の input 直下に表示） */
