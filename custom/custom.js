@@ -42,6 +42,11 @@ function saveToLocalStorage() {
 	}
 }
 
+function openEdit() {
+	saveToLocalStorage();
+	window.open('../mondai/edit/edit.html', '_blank');
+}
+
 function loadFromLocalStorage() {
 	const storageKey = "TypingConfig";
 	let savedConfig = {};
