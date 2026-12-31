@@ -195,6 +195,23 @@ function catText() {
   textArea.value = replacedText;
 }
 
+function BSText() {
+  const textArea = document.getElementById('monData');
+  if (!textArea) return;
+
+  const text = textArea.value;
+  if (!text) return;
+
+  const separator = getSelectedSeparator();
+  const escapedSep = separator.replace(/([.*+?^${}()|[\]\\])/g, '\\$1');
+  const regex = new RegExp('^.*?' + escapedSep);
+
+  textArea.value = text
+    .split(/\r?\n/)
+    .map(line => (regex.test(line) ? line.replace(regex, '') : line))
+    .join('\n');
+}
+
 function delText() {
   const textArea = document.getElementById('monData');
   if (!textArea) return;
