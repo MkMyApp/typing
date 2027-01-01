@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="style.css">
+<title>七草粥よみがなつき</title>
+</head>
+<body>
+<div id="title"></div>
+<div id="result"></div>
+<div id="target" class="line"></div>
+<textarea id="editor" class="line" spellcheck="false"></textarea>
+<script>
+const TITLE_MSG = "七草粥よみがなつき";
+const START_MSG = "Shift+Enter⏎";
+const INPUT_MSG = "漢字変換";
+const IME = "ON";
+const RANDOM = "0";
+const WIDTH = "28ch";
+</script>
+<!-------10--------20--------30--------40-->
+<textarea id="txtdata" hidden>
+七草粥 ななくさがゆ
+芹 せり
+薺 なづな
+御形 ごぎょう
+繁縷 はこべら
+仏の座 ほとけのざ
+菘 すずな
+蘿蔔 すずしろ
+春の七草 はるのななくさ
+</textarea>
+<!-------10--------20--------30--------40-->
+<script src="typing.js"></script>
+</body>
+</html>
