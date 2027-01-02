@@ -58,7 +58,9 @@
         <label class="func-label"><input type="checkbox" id="chkFunc" class="check" checked>機能キー</label>
         <textarea type="text" id="funcInput" class="select" value="" placeholder="残す文字"></textarea>
 
-        <button class="fnc-btn" id="funcBtn" onclick="removeChars()">削除</button>
+        <button class="fnc-btn" id="funcBtn" onclick="removeChars()">REMOVE</button>
+				<button class="fnc-btn" onclick="copyFuncName()">COPY</button>
+
       </div>
     </div>
   </div>
@@ -66,7 +68,6 @@
 <div class="btn-container">
 		<button class="txt-btn" onclick="loadText()">LOAD (.txt)</button>
     <button class="txt-btn" onclick="saveText()">SAVE (.txt)</button>
-		<button class="png-btn" onclick="copyFuncName()">COPY NAME</button>
     <button class="png-btn" onclick="savePng()">SAVE (.png)</button>
   </div>
 </div>
